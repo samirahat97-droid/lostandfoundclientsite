@@ -137,7 +137,7 @@ const Home = () => {
                 <div className="text-3xl mb-3">📂</div>
                 <h4 className="font-bold text-lg text-purple-600">My Posts</h4>
                 <p className="text-slate-600 text-sm mt-2">
-                  Manage your submitted items.
+                  Manage your submitted items here.
                 </p>
               </Link>
             </div>
