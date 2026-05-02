@@ -36,11 +36,7 @@ const Navbar = () => {
         </NavLink>
       </li>
 
-      <li>
-        <NavLink to="/lost-items" className={navLinkClass}>
-          Lost Items
-        </NavLink>
-      </li>
+     
 
       <li>
         <NavLink to="/found-items" className={navLinkClass}>
@@ -50,7 +46,7 @@ const Navbar = () => {
 
       <li>
         <NavLink to="/all-items" className={navLinkClass}>
-          Browse Items
+          All Lost Items
         </NavLink>
       </li>
 

@@ -1,5 +1,4 @@
 import { createBrowserRouter } from "react-router";
-import { RouterProvider } from "react-router/dom";
 import Layout from "../Layout/Layout";
 import Home from "../Pages/Home";
 import Login from "../Pages/Login";
@@ -9,66 +8,65 @@ import ErrorPage from "../Pages/ErrorPage";
 import Profile from "../Pages/Profile";
 import MyItems from "../Pages/MyItems";
 import AddItem from "../Pages/AddItem";
-import AllItems from "../Pages/LostItems";
-import LostItems from "../Pages/LostItems";
+import AllItems from "../Pages/AllItems";
+// import LostItems from "../Pages/LostItems";
 import FoundItems from "../Pages/FoundItems ";
-
-
+import ItemDetails from "../Pages/ItemDetails";
+// import FoundItems from "../Pages/FoundItems";
 
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Layout></Layout>,
+    element: <Layout />,
     children: [
       {
         path: "/",
-        element: <Home></Home>,
-        
+        element: <Home />,
       },
       {
-        path:'/aboutus',
-        Component:Aboutus
-      },
-     
-      {
-       path:'/login',
-       Component: Login
+        path: "/aboutus",
+        element: <Aboutus />,
       },
       {
-       path:'/register',
-       Component: Register
+        path: "/login",
+        element: <Login />,
       },
       {
-       path:'/profile',
-       Component: Profile
+        path: "/register",
+        element: <Register />,
       },
       {
-       path:'/my-items',
-       Component: MyItems 
+        path: "/profile",
+        element: <Profile />,
       },
       {
-       path:'/add-item',
-       Component: AddItem 
+        path: "/my-items",
+        element: <MyItems />,
       },
       {
-       path:'/all-items',
-       Component: AllItems 
+        path: "/add-item",
+        element: <AddItem />,
       },
       {
-       path:'/lost-items',
-       Component: LostItems 
+        path: "/all-items",
+        element: <AllItems />,
+      },
+      // {
+      //   path: "/lost-items",
+      //   element: <LostItems />,
+      // },
+      {
+        path: "/found-items",
+        element: <FoundItems />,
       },
       {
-       path:'/found-items',
-       Component: FoundItems 
+        path: "/items/:id",
+        element: <ItemDetails />,
       },
-      
-      
-    
       {
-        path:'*',
-        Component:ErrorPage
-      }
+        path: "*",
+        element: <ErrorPage />,
+      },
     ],
   },
 ]);
