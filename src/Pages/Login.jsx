@@ -1,6 +1,6 @@
                         import React, { useState, useContext } from "react";
                         import { FcGoogle } from "react-icons/fc";
-                        import { Link, useNavigate } from "react-router";
+                        import { Link, useLocation, useNavigate } from "react-router";
                         // import { AuthContext } from "../Authprovider/AuthProvider";
                         import { toast } from "react-toastify";
                         import Swal from "sweetalert2";
@@ -8,6 +8,8 @@ import { AuthContext } from "../Authprovider/Authprovider";
 
                         const Login = () => {
                           const navigate = useNavigate();
+                          const location = useLocation();
+
                           const { signin, signinwithgoogle, setuser } = useContext(AuthContext);
 
                           // ✅ Use React state instead of direct DOM query
@@ -19,7 +21,7 @@ import { AuthContext } from "../Authprovider/Authprovider";
                               .then((result) => {
                                 toast.success("Login successfully with Google!");
                                 setuser(result.user);
-                                navigate("/");
+                                navigate(location.state || "/");
                               })
                               .catch((error) => {
                                 toast.error(error.message);
@@ -40,7 +42,7 @@ import { AuthContext } from "../Authprovider/Authprovider";
                                               text: "SignIn Successfull",
                                               icon: "success",
                                             });
-                                navigate("/");
+                                navigate(location.state || "/");
                                 e.target.reset();// optional redirect after login
                               })
                               .catch((error) => {

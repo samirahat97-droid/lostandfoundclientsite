@@ -9,7 +9,11 @@ const MyItems = () => {
   const [loading, setLoading] = useState(true);
 
   const loadMyItems = () => {
-    if (!user?.email) return;
+    if (!user?.email) {
+      setItems([]);
+      setLoading(false);
+      return;
+    }
 
     fetch(`http://localhost:8000/my-items/${user.email}`)
       .then((res) => res.json())
@@ -19,6 +23,7 @@ const MyItems = () => {
       })
       .catch((error) => {
         console.error("Error loading my items:", error);
+        setItems([]);
         setLoading(false);
       });
   };
@@ -26,6 +31,18 @@ const MyItems = () => {
   useEffect(() => {
     loadMyItems();
   }, [user?.email]);
+
+  const getStatusBadge = (status) => {
+    if (status === "returned") {
+      return "bg-green-100 text-green-700";
+    }
+
+    if (status === "in-progress") {
+      return "bg-yellow-100 text-yellow-700";
+    }
+
+    return "bg-red-100 text-red-700";
+  };
 
   const handleDelete = (id) => {
     Swal.fire({
@@ -53,6 +70,14 @@ const MyItems = () => {
               const remaining = items.filter((item) => item._id !== id);
               setItems(remaining);
             }
+          })
+          .catch((error) => {
+            console.error("Delete error:", error);
+            Swal.fire({
+              title: "Error!",
+              text: "Failed to delete item.",
+              icon: "error",
+            });
           });
       }
     });
@@ -60,7 +85,7 @@ const MyItems = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="min-h-screen flex items-center justify-center bg-slate-100">
         <span className="loading loading-spinner loading-lg text-primary"></span>
       </div>
     );
@@ -74,19 +99,27 @@ const MyItems = () => {
           <p className="text-slate-600 mt-3">
             Manage all lost and found items you have posted.
           </p>
+
+          <p className="text-sm text-slate-500 mt-2">
+            Logged in as: {user?.email || "No valid email found"}
+          </p>
         </div>
 
         {items.length === 0 ? (
-          <div className="bg-white rounded-2xl shadow p-10 text-center">
+          <div className="bg-white rounded-2xl shadow p-10 text-center max-w-2xl mx-auto">
             <h2 className="text-2xl font-bold text-slate-700">
-              You have not posted any items yet.
+              No items found for this account.
             </h2>
+
             <p className="text-slate-500 mt-2">
-              Add a lost or found item to see it here.
+              {user?.email
+                ? "You have not posted any lost or found items yet."
+                : "Your account does not have a valid email, so we cannot load your posted items."}
             </p>
+
             <Link
               to="/add-item"
-              className="btn mt-5 bg-indigo-600 text-white border-none"
+              className="btn mt-5 bg-indigo-600 text-white border-none hover:bg-indigo-700"
             >
               Add Item
             </Link>
@@ -138,32 +171,38 @@ const MyItems = () => {
                     <td>{item.date}</td>
 
                     <td>
-                      <span className="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+                      <span
+                        className={`px-3 py-1 rounded-full text-xs font-bold ${getStatusBadge(
+                          item.status
+                        )}`}
+                      >
                         {item.status || "open"}
                       </span>
                     </td>
 
-                    <td className="flex gap-2">
-                      <Link
-                        to={`/items/${item._id}`}
-                        className="btn btn-sm bg-indigo-600 text-white border-none"
-                      >
-                        View
-                      </Link>
+                    <td>
+                      <div className="flex gap-2">
+                        <Link
+                          to={`/items/${item._id}`}
+                          className="btn btn-sm bg-indigo-600 text-white border-none hover:bg-indigo-700"
+                        >
+                          View
+                        </Link>
 
-                      <Link
-                        to={`/update-item/${item._id}`}
-                        className="btn btn-sm bg-yellow-500 text-white border-none"
-                      >
-                        Update
-                      </Link>
+                        <Link
+                          to={`/update-item/${item._id}`}
+                          className="btn btn-sm bg-yellow-500 text-white border-none hover:bg-yellow-600"
+                        >
+                          Update
+                        </Link>
 
-                      <button
-                        onClick={() => handleDelete(item._id)}
-                        className="btn btn-sm bg-red-500 text-white border-none"
-                      >
-                        Delete
-                      </button>
+                        <button
+                          onClick={() => handleDelete(item._id)}
+                          className="btn btn-sm bg-red-500 text-white border-none hover:bg-red-600"
+                        >
+                          Delete
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))}

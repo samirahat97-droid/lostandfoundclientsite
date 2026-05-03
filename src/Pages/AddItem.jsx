@@ -1,10 +1,12 @@
 import React, { useContext } from "react";
+import { useNavigate } from "react-router";
 import { AuthContext } from "../Authprovider/Authprovider";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 
 const AddItem = () => {
   const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   const handleAddItem = (e) => {
     e.preventDefault();
@@ -35,12 +37,16 @@ const AddItem = () => {
       .then((res) => res.json())
       .then((data) => {
         if (data.insertedId) {
+          form.reset();
+
           Swal.fire({
             title: "Success!",
             text: "Item added successfully",
             icon: "success",
+            confirmButtonText: "View All Items",
+          }).then(() => {
+            navigate("/all-items");
           });
-          form.reset();
         }
       })
       .catch((error) => {
